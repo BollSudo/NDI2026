@@ -1,0 +1,16 @@
+{
+  "name": "ndi2027-wishes",
+  "version": "1.0.0",
+  "description": "Service SQLite + API HTTP pour les vœux de 2046.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.3.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

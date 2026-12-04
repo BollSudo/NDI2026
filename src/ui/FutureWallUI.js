@@ -96,11 +96,24 @@ export function mountFutureWall({ store }) {
   function submitWish(text) {
     const trimmed = (text || '').trim().slice(0, WISH_MAX_LENGTH);
     if (!trimmed) return;
+    // Iteration v17 : persistance via le service SQLite (POST /api/wishes).
+    // L'enregistrement local (store.wishes) reste conservé pour l'affichage
+    // immédiat dans la fenêtre "Futur" — l'API fait l'agrégation globale.
     const wishes = Array.isArray(store.get('wishes')) ? store.get('wishes') : [];
     const next = [...wishes, { text: trimmed, at: Date.now() }].slice(-200);
     store.set('wishes', next);
     textarea.value = '';
     renderCounter();
+    // Fire-and-forget : si le backend est indisponible, l'UX ne bloque pas.
+    // Le backend normalise + incrémente l'occurrence côté serveur.
+    try {
+      fetch('/api/wishes', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: trimmed }),
+        keepalive: true,
+      }).catch(() => { /* silencieux : offline / API down */ });
+    } catch { /* fetch indisponible : no-op */ }
   }
 
   function onKeydown(event) {

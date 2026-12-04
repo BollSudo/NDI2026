@@ -4,6 +4,7 @@ import './styles/main.css';
 import './styles/hud.css';
 import './styles/accessibility.css';
 import './styles/future-wall.css';
+import './styles/scrolling-wishes.css';
 import './styles/challenges.css';
 import './styles/loader.css';
 import './styles/title-card.css';
@@ -38,6 +39,7 @@ import { mountExhibitPanel } from './ui/ExhibitPanelUI.js';
 import { mountTimeline } from './ui/TimelineUI.js';
 import { mountReadingMode } from './ui/ReadingModeUI.js';
 import { mountFutureWall } from './ui/FutureWallUI.js';
+import { mountScrollingWishes } from './ui/ScrollingWishesUI.js';
 import { mountChallengesMenu } from './ui/ChallengesMenuUI.js';
 import { mountLoader } from './ui/LoaderUI.js';
 import { mountA11yWatcher } from './ui/a11yWatcher.js';
@@ -80,6 +82,8 @@ const cosmoQuestUI = mountCosmoQuestUI({
   onPlay: () => openPenguinGame(),
 });
 const futureWall = mountFutureWall({ store });
+// Iteration v17 : bandeau défilant des vœux persistés en SQLite, visible sur l'ère finale.
+const scrollingWishes = mountScrollingWishes({ store, exhibits, finaleId: 'duality-finale' });
 bindKeyboard({ store, maxIndex: exhibits.length - 1 });
 uiStep.done();
 

@@ -30,6 +30,45 @@ services:
     networks:
       - traefik_external
 
+  app-wishes:
+    container_name: '${APP_NAME}-wishes'
+    build:
+      context: ./docker/wishes
+      dockerfile: Dockerfile
+    restart: on-failure:5
+    cpus: 0.2
+    mem_reservation: 32m
+    mem_limit: 96m
+    environment:
+      - PORT=4000
+      - HOST=0.0.0.0
+      - SQLITE_PATH=/data/wishes.sqlite
+    volumes:
+      - wishes_data:/data
+    labels:
+      - "traefik.enable=true"
+      # Router dédié aux vœux : priorité haute + match sur préfixe /api/wishes.
+      # S'applique sur tout User-Agent (curl inclus) → la BDD est partagée.
+      - "traefik.http.routers.${APP_NAME}-wishes.rule=Host(`${DOMAIN_NAME}`) && PathPrefix(`/api/wishes`)"
+      - "traefik.http.routers.${APP_NAME}-wishes.priority=30"
+      - "traefik.http.routers.${APP_NAME}-wishes.entrypoints=web,websecure"
+      - "traefik.http.routers.${APP_NAME}-wishes.tls=true"
+      - "traefik.http.routers.${APP_NAME}-wishes.tls.certresolver=cloudflare"
+      - "traefik.http.services.${APP_NAME}-wishes.loadbalancer.server.port=4000"
+      - "traefik.docker.network=traefik_external"
+    healthcheck:
+      test: ['CMD-SHELL', 'curl -fsS http://localhost:4000/api/wishes/healthz || exit 1']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+    networks:
+      - traefik_external
+
 networks:
   traefik_external:
     external: true
+
+volumes:
+  wishes_data:
+    driver: local
