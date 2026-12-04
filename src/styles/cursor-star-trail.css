@@ -1,0 +1,17 @@
+.cursor-star-trail {
+  position: fixed;
+  inset: 0;
+  z-index: 9995;         /* au-dessus du reste mais sous le panneau détail (9999) */
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+/* Masqué sur appareils tactiles (pas de curseur) */
+@media (pointer: coarse) {
+  .cursor-star-trail { display: none; }
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .cursor-star-trail { display: none; }
+}

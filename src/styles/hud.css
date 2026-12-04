@@ -1,0 +1,494 @@
+#hud {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "timeline"
+    "panel"
+    ".";
+  gap: 14px;
+  padding: 20px 20px 24px;
+  pointer-events: none;
+  justify-items: center;
+}
+
+/* La vieille barre de contrôles disparaît au profit de la télécommande temporelle. */
+#controls { display: none !important; }
+
+/* La frise doit démarrer SOUS la title-card et donc rester lisible : on
+   la pousse à droite quand l'écran est étroit, mais sinon on la centre. */
+#timeline {
+  margin-top: 4px;
+}
+
+#hud[hidden] {
+  display: none;
+}
+
+#hud > * {
+  pointer-events: auto;
+}
+
+/* --- Panneau explicatif (iteration v8 : tiers gauche pleine hauteur, opaque) --- */
+
+#exhibit-panel.panel--left-drawer {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  bottom: 0 !important;
+  width: min(34vw, 460px);
+  min-width: 320px;
+  max-width: 500px;
+  padding: 0;
+  margin: 0;
+  background: linear-gradient(180deg,
+    rgba(5, 8, 15, 0.96) 0%,
+    rgba(10, 14, 24, 0.95) 50%,
+    rgba(7, 10, 20, 0.95) 100%);
+  border: none;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 10px 0 40px -15px rgba(0, 0, 0, 0.75);
+  border-radius: 0;
+  backdrop-filter: blur(14px);
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  /* Iteration v12 : priorité absolue — Portal natif dans <body> + z-index max
+     avec !important pour verrouiller la pile. Le panneau est au-dessus de
+     TOUT : title-card (20), télécommande (20), bulles (25), timeline (34),
+     compteur Cosmo (40), Défis (40), bouton Aide (46), narrateur (50),
+     fondu boucle (95), loader (100), star-trail curseur (9995). */
+  z-index: 2147483647 !important;
+}
+
+#exhibit-panel .panel__scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 72px 28px 32px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 215, 132, 0.4) transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#exhibit-panel .panel__scroll::-webkit-scrollbar {
+  width: 6px;
+}
+#exhibit-panel .panel__scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 215, 132, 0.35);
+  border-radius: 3px;
+}
+
+#exhibit-panel .panel__close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--color-text, #f3f4f6);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  z-index: 2;
+}
+#exhibit-panel .panel__close:hover,
+#exhibit-panel .panel__close:focus-visible {
+  background: rgba(255, 215, 132, 0.15);
+  border-color: color-mix(in srgb, var(--accent, #ffd784) 50%, transparent);
+  transform: rotate(90deg);
+  outline: none;
+}
+
+#exhibit-panel.is-visible {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+#exhibit-panel.is-transitioning-out {
+  opacity: 0;
+  transform: translateX(-30px);
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+#exhibit-panel.is-hidden {
+  opacity: 0;
+  transform: translateX(-30px);
+  pointer-events: none;
+}
+
+#exhibit-panel .period {
+  margin: 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+#exhibit-panel h2 {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--accent, var(--color-accent));
+}
+
+#exhibit-panel .hook {
+  margin: 0;
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--color-text);
+}
+
+#exhibit-panel .body,
+#exhibit-panel .impact,
+#exhibit-panel .fact {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+/* --- Pionniers (v7) --- */
+
+#exhibit-panel .pioneers {
+  margin: 10px 0 0;
+  padding: 12px 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.pioneers__title {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent, #ffd784);
+  font-weight: 600;
+}
+
+.pioneers__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pioneer {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 12px;
+  align-items: start;
+}
+
+.pioneer__portrait {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #0a0e18;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07),
+              0 4px 10px -4px rgba(0, 0, 0, 0.5);
+}
+
+.pioneer__portrait img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 2;
+}
+
+.pioneer__portrait-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.pioneer__portrait-fallback svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Si onerror retire le <img>, le fallback SVG reste visible en dessous */
+.pioneer__portrait.is-fallback .pioneer__portrait-fallback {
+  z-index: 2;
+}
+
+.pioneer__body {
+  min-width: 0;
+}
+
+.pioneer__name {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--accent, #ffd784);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.pioneer__name:hover,
+.pioneer__name:focus-visible {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.pioneer__ext {
+  font-size: 0.7em;
+  opacity: 0.6;
+}
+
+.pioneer__role {
+  margin: 1px 0 3px;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+.pioneer__note {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  line-height: 1.45;
+}
+
+/* --- "Le saviez-vous ?" (v7) --- */
+
+#exhibit-panel .did-you-know {
+  margin: 12px 0 0;
+  padding: 12px 14px;
+  background: linear-gradient(135deg,
+    color-mix(in srgb, var(--accent, #ffd784) 10%, transparent) 0%,
+    rgba(255, 255, 255, 0.02) 100%);
+  border: 1px solid color-mix(in srgb, var(--accent, #ffd784) 30%, transparent);
+  border-radius: 10px;
+}
+
+.did-you-know__title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 6px;
+  font-size: 0.82rem;
+  color: var(--accent, #ffd784);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.did-you-know__icon {
+  font-size: 1rem;
+}
+
+.did-you-know__body {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--color-text);
+}
+
+#exhibit-panel.is-entering {
+  animation: panelEnter var(--transition-base) ease-out;
+}
+
+@keyframes panelEnter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Frise flèche (iteration v8) — compacte, bas de page, collée aux commandes --- */
+
+#timeline {
+  /* Positionnement absolu : juste au-dessus de la télécommande (bottom:22px + ~56px). */
+  position: fixed;
+  left: 50%;
+  bottom: 86px;
+  transform: translateX(-50%);
+  padding: 0;
+  overflow: visible;
+  max-width: calc(100vw - 48px);
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  pointer-events: none;
+  z-index: 34;
+}
+
+#timeline.timeline--arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  /* Iteration v11 : fond totalement transparent, la frise se fond dans le ciel. */
+  background: transparent;
+  border-radius: 999px;
+}
+
+.timeline-arrow__viewport {
+  /* Plus compact : moins large, hauteur serrée */
+  --viewport-w: min(440px, 56vw);
+  width: var(--viewport-w);
+  height: 42px;
+  overflow: hidden;
+  position: relative;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+}
+
+.timeline-arrow__viewport::before {
+  /* Ligne horizontale au milieu du viewport (axe de la flèche) */
+  content: '';
+  position: absolute;
+  left: 0; right: 0; top: 50%;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(255, 215, 132, 0.35) 15%,
+    rgba(255, 215, 132, 0.6) 50%,
+    rgba(255, 215, 132, 0.35) 85%,
+    transparent 100%);
+  transform: translateY(-0.5px);
+  pointer-events: none;
+}
+
+.timeline-arrow__track {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 42px;
+  padding: 0 calc(var(--viewport-w) / 2);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.timeline-arrow__marker {
+  --marker-w: 52px;
+  flex: 0 0 var(--marker-w);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  position: relative;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.timeline-arrow__tick {
+  display: block;
+  width: 2px;
+  height: 14px;
+  background: color-mix(in srgb, #ffd784 40%, transparent);
+  border-radius: 1px;
+  transition: height 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.timeline-arrow__date {
+  font-size: 0.6rem;
+  letter-spacing: 0.04em;
+  color: rgba(198, 203, 212, 0.65);
+  font-variant-numeric: tabular-nums;
+  transition: color 0.3s ease, font-weight 0.3s ease;
+}
+
+.timeline-arrow__marker.is-past {
+  opacity: 0.4;
+}
+
+.timeline-arrow__marker.is-future {
+  opacity: 0.7;
+}
+
+.timeline-arrow__marker.is-active {
+  opacity: 1;
+}
+
+.timeline-arrow__marker.is-active .timeline-arrow__tick {
+  height: 22px;
+  background: #ffd784;
+  box-shadow: 0 0 10px rgba(255, 215, 132, 0.75);
+}
+
+.timeline-arrow__marker.is-active .timeline-arrow__date {
+  color: #ffd784;
+  font-weight: 700;
+  font-size: 0.68rem;
+}
+
+.timeline-arrow__head {
+  width: 22px;
+  height: 22px;
+  color: #ffd784;
+  filter: drop-shadow(0 0 5px rgba(255, 215, 132, 0.65));
+  margin-left: 2px;
+  flex-shrink: 0;
+}
+
+/* --- Contrôles --- */
+
+#controls {
+  grid-area: controls;
+  justify-self: center;
+  display: inline-flex;
+  gap: 6px;
+  padding: 8px;
+}
+
+#controls button {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--color-text);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background var(--transition-base), border-color var(--transition-base);
+}
+
+#controls button:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--color-border);
+}
+
+#controls button.is-on {
+  background: rgba(159, 197, 255, 0.14);
+  border-color: var(--color-accent);
+}
+
+/* --- Responsive --- */
+
+@media (max-width: 900px) {
+  #hud {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr auto auto;
+    grid-template-areas:
+      "timeline"
+      "."
+      "panel"
+      "controls";
+    padding: 12px;
+    gap: 10px;
+  }
+
+  #exhibit-panel {
+    max-width: 100%;
+    justify-self: stretch;
+  }
+}

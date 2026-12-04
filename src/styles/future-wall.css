@@ -1,0 +1,196 @@
+.future-wall__launcher {
+  position: fixed;
+  bottom: 88px;
+  right: 24px;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border: 1px solid var(--color-accent, #9fc5ff);
+  background: rgba(10, 15, 25, 0.72);
+  color: var(--color-text, #f3f4f6);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 999px;
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+  box-shadow: 0 10px 40px rgba(159, 197, 255, 0.2);
+}
+
+.future-wall__launcher[hidden] {
+  display: none;
+}
+
+.future-wall__launcher:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 44px rgba(159, 197, 255, 0.35);
+}
+
+.future-wall__launcher span[aria-hidden] {
+  font-size: 1.1rem;
+  color: #ffe08c;
+}
+
+/* --- Dialog --- */
+
+.future-wall__dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.future-wall__dialog[hidden] {
+  display: none;
+}
+
+.future-wall__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(2, 4, 10, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  cursor: pointer;
+}
+
+.future-wall__content {
+  position: relative;
+  width: min(100%, 560px);
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.future-wall__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.future-wall__header h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--color-accent-warm, #ffb84d);
+}
+
+.future-wall__close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border, rgba(255, 255, 255, 0.12));
+  background: transparent;
+  color: var(--color-text, #f3f4f6);
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background var(--transition-base);
+}
+
+.future-wall__close:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.future-wall__form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.future-wall__form label {
+  font-size: 0.9rem;
+  color: var(--color-text-muted, #c6cbd4);
+}
+
+.future-wall__form textarea {
+  resize: vertical;
+  min-height: 72px;
+  padding: 12px;
+  font: inherit;
+  color: var(--color-text, #f3f4f6);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--color-border, rgba(255, 255, 255, 0.12));
+  border-radius: var(--radius-sm, 6px);
+}
+
+.future-wall__form textarea:focus-visible {
+  outline: 2px solid var(--color-accent, #9fc5ff);
+  outline-offset: 2px;
+}
+
+.future-wall__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: var(--color-text-muted, #c6cbd4);
+}
+
+.future-wall__submit {
+  padding: 8px 16px;
+  font: inherit;
+  font-weight: 500;
+  color: #0a1324;
+  background: var(--color-accent-warm, #ffb84d);
+  border: none;
+  border-radius: var(--radius-sm, 6px);
+  cursor: pointer;
+  transition: transform var(--transition-base), background var(--transition-base);
+}
+
+.future-wall__submit:hover {
+  background: #ffcf83;
+  transform: translateY(-1px);
+}
+
+.future-wall__list h3 {
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+  color: var(--color-text, #f3f4f6);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.future-wall__count {
+  font-weight: 400;
+  color: var(--color-text-muted, #c6cbd4);
+}
+
+.future-wall__list ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.future-wall__list li {
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border-left: 2px solid var(--color-accent, #9fc5ff);
+  border-radius: 4px;
+  font-size: 0.9rem;
+  color: var(--color-text-muted, #c6cbd4);
+  line-height: 1.45;
+}
+
+@media (max-width: 600px) {
+  .future-wall__launcher {
+    bottom: 72px;
+    right: 12px;
+    padding: 8px 14px;
+    font-size: 0.9rem;
+  }
+}

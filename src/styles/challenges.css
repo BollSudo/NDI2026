@@ -1,0 +1,126 @@
+.challenges-menu__launcher {
+  position: fixed;
+  /* Iteration v11 : alignés sur la même rangée horizontale que le compteur Cosmo */
+  top: 20px;
+  right: 20px;
+  z-index: 40;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--color-border, rgba(255, 255, 255, 0.12));
+  background: rgba(10, 15, 25, 0.72);
+  color: var(--color-text, #f3f4f6);
+  font: inherit;
+  cursor: pointer;
+  border-radius: 999px;
+  transition: background var(--transition-base), border-color var(--transition-base);
+}
+
+.challenges-menu__launcher:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--color-accent, #9fc5ff);
+}
+
+.challenges-menu__panel {
+  position: fixed;
+  top: 64px;
+  right: 16px;
+  z-index: 45;
+  width: min(380px, calc(100vw - 32px));
+  max-height: calc(100vh - 96px);
+  overflow-y: auto;
+  padding: 18px;
+  border-radius: var(--radius-md, 12px);
+}
+
+.challenges-menu__panel[hidden] {
+  display: none;
+}
+
+.challenges-menu__panel header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  gap: 8px;
+}
+
+.challenges-menu__panel h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-accent, #9fc5ff);
+}
+
+.challenges-menu__close {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border, rgba(255, 255, 255, 0.12));
+  background: transparent;
+  color: var(--color-text, #f3f4f6);
+  cursor: pointer;
+}
+
+.challenges-menu__panel ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Iteration v15 : items épurés — titre + sous-titre, plus de bouton. */
+
+.challenges-menu__item {
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border-left: 2px solid var(--color-accent, #9fc5ff);
+  border-radius: 6px;
+}
+
+.challenges-menu__item h3 {
+  margin: 0 0 4px;
+  font-size: 0.95rem;
+  color: var(--color-text, #f3f4f6);
+  font-weight: 600;
+}
+
+.challenges-menu__subtitle {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--color-text-muted, #c6cbd4);
+  line-height: 1.45;
+}
+
+.challenges-menu__commands {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.challenges-menu__commands li {
+  display: block;
+  padding: 0;
+  background: transparent;
+  border: none;
+}
+
+.challenges-menu__commands code {
+  display: block;
+  padding: 4px 8px;
+  background: rgba(10, 15, 28, 0.6);
+  border: 1px solid rgba(255, 215, 132, 0.15);
+  border-radius: 4px;
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  font-size: 0.78rem;
+  color: #ffe6b3;
+  overflow-x: auto;
+  white-space: nowrap;
+}
