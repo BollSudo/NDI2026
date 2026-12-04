@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# Env (ne jamais committer : APP_NAME / DOMAIN_NAME propres au VPS)
+.env
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
@@ -22,3 +25,5 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+/iterations
