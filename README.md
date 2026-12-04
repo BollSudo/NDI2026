@@ -104,35 +104,73 @@ npm run preview        # app musée WebGL, http://localhost:4173
 5. **Mode Lecture** (bouton `¶` ou `R`) : parcours complet sans WebGL, imprimable.
 6. Vérifier 60 FPS stable et **zéro erreur console**.
 
-### 5.3. Défi *Mascotte Lumen* (CESI Arras)
+### 5.3. Défi CESI — Mascotte
 
-1. Au premier chargement, **Lumen** apparaît en bas à gauche (flamme animée).
-2. Elle parle **automatiquement** dans 5 situations :
-   - À l'ouverture (bienvenue + raccourcis).
-   - 30 s d'inactivité sur une salle.
-   - Arrivée sur la salle 6 (remarque éthique).
-   - Arrivée sur la salle 11 (bouton **Ouvrir le mur des vœux**).
-   - Passage en mode lecture.
-3. **Cliquer** sur Lumen ouvre les réglages :
-   - Curseur **intrusion** 0 → 3 (silencieuse / discrète / normale / bavarde).
-   - Toggle **mode Clippy** (bonus démo — mascotte insistante).
-   - Boutons **Masquer** / **Réinitialiser**.
-4. **Recharger la page** → les choix sont conservés (`localStorage`).
-5. Rappel : bouton **Défis** → *Réglages Lumen* pour la faire revenir si masquée.
-6. Vérification A11Y : utilisable au clavier, bulle en `aria-live=polite`,
-   `prefers-reduced-motion` désactive les animations.
+**Concept.** *Cosmo Pingu*, Démiurge Cosmique, est un manchot empereur venu
+du futur qui guide le visiteur à travers les 12 salles du musée. Il incarne
+le fil narratif entre les ruptures scientifiques de l'Humanité et l'horizon
+2046 : un compagnon de visite curieux, un peu bavard, qui commente, taquine
+et ponctue le parcours sans jamais bloquer l'interaction principale.
 
-### 5.4. Défi *Pingu prend la page* (KPS / ESIEA)
+**3+ situations déclenchantes à reproduire rapidement :**
 
-1. Cliquer sur le bouton **Défis** en haut à droite → *Jouer à Pingu*.
-2. Le mini-jeu détourne **vraiment** les balises HTML :
-   - `<p>`, `<ul>`, `<section>`, `<nav>`, `<footer>` → **plateformes**.
-   - `<aside>` → **murs**.
-   - `<span>` → **hazards** (dégât).
-   - `<button>` → **tokens** à collecter (4 au total).
-   - `<h3>` → **objectif final** « ★ HORIZON 2046 ★ ».
-3. Commandes : `←` `→` déplacement, `Space` ou `↑` saut, `R` reset, `Esc` quitter.
-4. Objectif : 4/4 tokens + atteindre l'Horizon 2046 avec 3 vies.
+1. **Accueil au démarrage** — Charger le site : Cosmo
+   apparaît en bas à droite avec une bulle de bienvenue (« *Salut ! Je
+   m'appelle Cosmo Pingu…* »).
+2. **Inactivité (30 s)** — Ne rien toucher pendant 30 secondes : Cosmo
+   relance le visiteur avec un message d'invitation aléatoire (+ son discret
+   si l'audio est activé).
+3. **Changement d'ère** — Cliquer sur n'importe quelle vignette de la frise
+   chronologique (ou `←` / `→`) : Cosmo prononce un commentaire contextuel
+   propre à la nouvelle salle.
+4. **Fin de la quête cachée (bonus)** — Trouver et cliquer les 16 petits
+   Cosmo Pingu disséminés dans les salles (compteur `n/16` du HUD) :
+   Cosmo félicite le joueur et débloque le mini-jeu *Snake Pingouin*.
+   *Astuce test rapide :* en console, exécuter
+   `localStorage.setItem('ndi2026.quest.found', '16'); location.reload()`.
+
+**Régler / couper l'intrusion :**
+
+- **Bouton réglages Cosmo** (icône ⚙︎ en bas à droite de la bulle) :
+  - **Son on/off** — coupe les petits sons de bulle.
+  - **Niveau d'intrusion** — *Minimale* (uniquement l'accueil et la fin de
+    quête), *Normale* (défaut : + changements d'ère), *Maximale* (+
+    relances d'inactivité et **dérive lente de Cosmo vers le centre de
+    l'écran** pour attirer l'attention).
+  - **Masquer Cosmo** — case *Désactiver la mascotte* : coupe complètement
+    l'intrusion (plus aucune bulle, plus aucun son).
+- Les préférences sont persistées en `localStorage` (clé
+  `ndi2026.mascotte.prefs`) et survivent au rechargement.
+- Le média `prefers-reduced-motion: reduce` force automatiquement le niveau
+  *Minimale* et désactive la dérive, même si l'utilisateur avait choisi
+  *Maximale*.
+
+**Activer le bonus (mini-jeu Snake Pingouin) :** finir la quête 16/16
+(voir §5.4) ou utiliser l'astuce `localStorage` ci-dessus, puis cliquer
+sur *Jouer au Snake Pingouin* dans le bandeau de félicitations (également
+accessible ensuite via le bouton **Défis** en haut à droite).
+
+### 5.4. Défi *Le pingouin prend la page !* (KPS / ESIEA)
+
+Chasse au trésor **Cosmo Pingu** + mini-jeu **Snake Pingouin — Nuit polaire**.
+
+1. À chaque ère (sauf l'intro et la finale), un petit **Cosmo Pingu** est
+   caché dans la scène 3D. Le repérer et cliquer dessus le fait disparaître
+   et incrémente le compteur **n/16** du HUD (quête persistée en `localStorage`).
+2. **16/16** → un bandeau félicite le joueur et débloque le bouton *Jouer au
+   Snake Pingouin*. Le jeu est aussi accessible depuis le bouton **Défis**
+   (en haut à droite) une fois la quête complétée.
+3. Le mini-jeu détourne **vraiment** les balises HTML du musée : les
+   obstacles sont de vrais `<p>`, `<aside>`, `<blockquote>`, `<h3>`,
+   `<section>` qui portent des **faits scientifiques vérifiés** sur les
+   manchots (évolution, « tortue » thermique, relais parental, apnée…).
+   Les entrer, c'est perdre la partie.
+4. Mécanique **Snake** : le manchot empereur avance, recueille d'autres
+   manchots pour allonger sa file et marquer des points. Vitesse qui
+   accélère progressivement, meilleur score persisté en `localStorage`.
+5. Commandes : flèches ou `ZQSD` déplacement, `Espace` pause, `R`
+   recommencer (nouvelle disposition d'obstacles à chaque reset), `Échap`
+   quitter.
 
 ### 5.5. Accessibilité globale
 
