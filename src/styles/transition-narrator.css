@@ -1,0 +1,99 @@
+.transition-narrator {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 50;
+  max-width: 62ch;
+  padding: 0 20px;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease, transform 0.6s ease;
+}
+
+.transition-narrator.is-visible {
+  opacity: 1;
+  transition: opacity 0.4s ease-out, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Fade-out LENT pour laisser le temps de lire (fin de séquence) */
+.transition-narrator.is-leaving {
+  opacity: 0;
+  transform: translate(-50%, calc(-50% - 10px));
+  transition: opacity 1.5s ease, transform 1.5s ease;
+}
+
+/* Fade-out rapide synchronisé avec la transition de salle.
+   Permet au titre courant de disparaître pendant le wormhole,
+   puis au nouveau titre de fade-in juste après. */
+.transition-narrator.is-swapping {
+  opacity: 0;
+  transition: opacity 0.35s ease-in;
+}
+
+.transition-narrator__period {
+  margin: 0 0 8px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--accent, #ffd784);
+  text-shadow:
+    0 0 14px color-mix(in srgb, var(--accent, #ffd784) 55%, transparent),
+    0 0 28px color-mix(in srgb, var(--accent, #ffd784) 30%, transparent);
+}
+
+.transition-narrator__title {
+  margin: 0 0 14px;
+  font-family: 'Playfair Display', 'DM Serif Display', 'EB Garamond', 'Georgia', serif;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 600;
+  line-height: 1.1;
+  color: #fafbff;
+  text-shadow:
+    0 0 10px rgba(255, 255, 255, 0.35),
+    0 0 24px color-mix(in srgb, var(--accent, #ffd784) 50%, transparent),
+    0 0 48px color-mix(in srgb, var(--accent, #ffd784) 25%, transparent),
+    0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+.transition-narrator__hook {
+  margin: 0 0 12px;
+  font-family: 'Playfair Display', 'DM Serif Display', 'EB Garamond', 'Georgia', serif;
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.5;
+  color: rgba(246, 247, 252, 0.95);
+  text-shadow:
+    0 0 10px rgba(0, 0, 0, 0.7),
+    0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.transition-narrator__quote {
+  margin: 0;
+  /* Iteration v11 : typographie éditoriale plus imposante et lumineuse.
+     Iteration v13 : couleur strictement ALIGNÉE sur celle de la citation en
+     haut-gauche (`.title-card__quote p`). Les deux utilisent l'accent de
+     l'ère via `color-mix(accent 80%, #fff 20%)` — un doré pour la préhistoire,
+     un bleu pour le numérique, etc. Le glow reprend l'accent brut pour un
+     halo coloré assorti. */
+  font-family: 'Playfair Display', 'DM Serif Display', 'EB Garamond', 'Georgia', serif;
+  font-size: clamp(1.1rem, 1.8vw, 1.6rem);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0.015em;
+  line-height: 1.4;
+  color: color-mix(in srgb, var(--accent, #ffd784) 80%, #fff 20%);
+  text-shadow:
+    0 0 10px color-mix(in srgb, var(--accent, #ffd784) 70%, transparent),
+    0 0 24px color-mix(in srgb, var(--accent, #ffd784) 55%, transparent),
+    0 0 56px color-mix(in srgb, var(--accent, #ffd784) 35%, transparent),
+    0 2px 8px rgba(0, 0, 0, 0.55);
+  opacity: 1;
+  max-width: 54ch;
+  margin-inline: auto;
+}
+
+.transition-narrator__quote[hidden] { display: none; }

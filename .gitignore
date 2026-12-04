@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# Env (ne jamais committer : APP_NAME / DOMAIN_NAME propres au VPS)
+.env
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
@@ -22,3 +25,12 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+/iterations
+
+# Local SQLite artefacts (dev tests du service app-wishes). La BDD de prod
+# vit dans le volume Docker `wishes_data`, jamais dans le repo.
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm

@@ -1,12 +1,16 @@
 {
   "name": "ndi2026",
-  "version": "0.0.0",
   "private": true,
+  "version": "1.0.0",
   "type": "module",
+  "description": "Musée 3D des Réussites de l'Humanité — Nuit de l'Info 2026",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview --host --port 4173"
+  },
+  "dependencies": {
+    "three": "^0.160.0"
   },
   "devDependencies": {
     "@vitejs/devtools": "^0.8.3",

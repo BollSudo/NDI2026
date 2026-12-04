@@ -1,13 +1,63 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ndi2026</title>
+    <meta name="description" content="Musée 3D des Réussites de l'Humanité — Nuit de l'Info 2026" />
+    <meta name="color-scheme" content="dark" />
+    <title>Musée des Réussites de l'Humanité — NDI 2026</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   </head>
   <body>
-    <div id="app"></div>
+    <canvas id="app-canvas" role="img" aria-label="Scène 3D du musée"></canvas>
+
+    <main id="hud" aria-live="polite">
+      <section id="exhibit-panel" class="panel panel--left-drawer" role="region" aria-labelledby="exhibit-title" data-hidden-by-default="true">
+        <button type="button" class="panel__close" data-action="close-panel" aria-label="Fermer le panneau" title="Fermer (Échap)">×</button>
+        <div class="panel__scroll">
+          <p class="period" data-slot="period"></p>
+          <h2 id="exhibit-title" data-slot="title"></h2>
+          <p class="hook" data-slot="hook"></p>
+          <p class="body" data-slot="body"></p>
+          <p class="impact"><strong>Impact :</strong> <span data-slot="impact"></span></p>
+          <section class="pioneers" data-slot="pioneers" aria-label="Pionniers scientifiques"></section>
+          <section class="did-you-know" data-slot="did-you-know" aria-label="Le saviez-vous ?"></section>
+        </div>
+      </section>
+
+      <nav id="timeline" class="timeline glass" role="navigation" aria-label="Frise chronologique">
+        <ol></ol>
+      </nav>
+
+      <aside id="controls" class="controls glass" role="toolbar" aria-label="Contrôles du musée">
+        <button type="button" data-action="prev" aria-label="Salle précédente" title="Salle précédente (←)">←</button>
+        <button type="button" data-action="toggle-guided" aria-pressed="false" aria-label="Visite guidée" title="Lancer / mettre en pause la visite guidée (G)">▶</button>
+        <button type="button" data-action="toggle-inspect" aria-pressed="false" aria-label="Inspecter l'œuvre" title="Inspecter l'œuvre (I)">⌖</button>
+        <button type="button" data-action="toggle-audio" aria-pressed="false" aria-label="Activer le son" title="Activer / couper l'ambiance sonore (M)">♪</button>
+        <button type="button" data-action="toggle-panel" aria-pressed="false" aria-label="Masquer le texte" title="Afficher / masquer les textes HUD (H)">✕</button>
+        <button type="button" data-action="toggle-reading" aria-pressed="false" aria-label="Mode lecture" title="Mode lecture accessible (L)">¶</button>
+        <button type="button" data-action="next" aria-label="Salle suivante" title="Salle suivante (→)">→</button>
+      </aside>
+    </main>
+
+    <section id="reading-mode" role="region" aria-label="Mode lecture — Musée accessible" hidden>
+      <header>
+        <h1>Musée des Réussites de l'Humanité</h1>
+        <p>Parcours éditorial accessible, sans dépendance WebGL.</p>
+      </header>
+      <nav aria-label="Sommaire">
+        <ol data-slot="toc"></ol>
+      </nav>
+      <div data-slot="articles"></div>
+    </section>
+
+    <noscript>
+      <section class="noscript-fallback">
+        <h1>Musée des Réussites de l'Humanité</h1>
+        <p>Cette expérience nécessite JavaScript. Veuillez l'activer pour visiter le musée.</p>
+      </section>
+    </noscript>
+
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

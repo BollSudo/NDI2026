@@ -1,0 +1,134 @@
+.time-remote {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  /* Iteration v11 : doit passer SOUS le panneau détail (z-index 9999). */
+  z-index: 20;
+  pointer-events: auto;
+  font: inherit;
+}
+
+.time-remote__body {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 16px;
+  background: linear-gradient(145deg,
+    rgba(18, 24, 44, 0.9) 0%,
+    rgba(10, 15, 28, 0.86) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  box-shadow:
+    0 25px 50px -20px rgba(0, 0, 0, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+}
+
+.time-remote__screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px 20px;
+  background: radial-gradient(ellipse at center, rgba(255, 184, 77, 0.14) 0%, rgba(0, 0, 0, 0.3) 70%);
+  border: 1px solid rgba(255, 184, 77, 0.3);
+  border-radius: 10px;
+  /* Iteration v12 : élargi davantage pour que « Vestibule temporel »,
+     « Ère informatique », « Début XXe siècle », « 20 juillet 1969 »,
+     « Années 2020 » tiennent sur UNE ligne, sans retour. */
+  min-width: 260px;
+  white-space: nowrap;
+}
+
+.time-remote__screen-date {
+  white-space: nowrap;
+}
+
+.time-remote__screen-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  color: rgba(255, 215, 132, 0.6);
+}
+
+.time-remote__screen-date {
+  font-family: 'Courier New', ui-monospace, monospace;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #ffd784;
+  text-shadow: 0 0 10px rgba(255, 184, 77, 0.6);
+  letter-spacing: 0.02em;
+}
+
+.time-remote__pad {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.time-remote__btn {
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--color-text, #f3f4f6);
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.time-remote__btn:hover,
+.time-remote__btn:focus-visible {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(159, 197, 255, 0.4);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.time-remote__btn--primary {
+  width: 46px;
+  height: 46px;
+  font-size: 1.15rem;
+  background: linear-gradient(135deg, #ffb84d 0%, #ff7a1a 100%);
+  color: #0a0f1a;
+  border-color: rgba(255, 215, 132, 0.6);
+  box-shadow: 0 0 25px -5px rgba(255, 184, 77, 0.6);
+}
+
+.time-remote__btn--primary:hover {
+  filter: brightness(1.1);
+}
+
+.time-remote__btn.is-on {
+  background: linear-gradient(135deg, #9fc5ff 0%, #5a8fe8 100%);
+}
+
+.time-remote__jump {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  font-size: 0.7rem;
+  color: rgba(198, 203, 212, 0.75);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.time-remote__jump select {
+  padding: 4px 8px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  color: var(--color-text, #f3f4f6);
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+@media (max-width: 720px) {
+  .time-remote__jump { display: none; }
+  .time-remote__screen { min-width: 90px; }
+}

@@ -1,0 +1,126 @@
+.cosmo-quest {
+  position: fixed;
+  top: 20px;
+  /* Iteration v11 : placé à gauche du bouton "Défis" (rightmost à 20 px, ~100 px large + 10 px de marge) */
+  right: 130px;
+  z-index: 40;
+  display: flex;
+  flex-direction: row;               /* compteur à gauche, unlock à côté, Défis au bout */
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+  height: 42px;
+}
+
+.cosmo-quest > * { pointer-events: auto; }
+
+.cosmo-quest__counter {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  background: rgba(10, 15, 28, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+  color: #e6ebf3;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.88rem;
+  letter-spacing: 0.02em;
+  cursor: help;
+  box-shadow: 0 4px 20px -8px rgba(0, 0, 0, 0.65),
+              inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  transition: border-color 0.3s ease, background 0.3s ease, transform 0.15s ease;
+}
+
+.cosmo-quest__counter:hover,
+.cosmo-quest__counter:focus-within {
+  border-color: color-mix(in srgb, #ffd784 50%, transparent);
+}
+
+.cosmo-quest__counter.is-complete {
+  border-color: #ffd784;
+  background: linear-gradient(135deg, rgba(255, 215, 132, 0.2), rgba(10, 15, 28, 0.78));
+}
+
+.cosmo-quest__penguin {
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.cosmo-quest__count {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #ffd784;
+}
+
+.cosmo-quest__tooltip {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 280px;
+  padding: 10px 14px;
+  background: rgba(5, 8, 15, 0.96);
+  border: 1px solid rgba(255, 215, 132, 0.25);
+  border-radius: 10px;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #e6ebf3;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+  box-shadow: 0 10px 25px -10px rgba(0, 0, 0, 0.8);
+}
+
+.cosmo-quest__counter:hover .cosmo-quest__tooltip,
+.cosmo-quest__counter:focus-within .cosmo-quest__tooltip {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.cosmo-quest__unlock {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: linear-gradient(135deg, #ffb84d 0%, #ff7a1a 100%);
+  color: #0a0f1a;
+  border: 1px solid color-mix(in srgb, #ffd784 70%, transparent);
+  border-radius: 999px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 30px -10px rgba(255, 184, 77, 0.6);
+  animation: unlockBounce 2.2s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+}
+
+.cosmo-quest__unlock:hover,
+.cosmo-quest__unlock:focus-visible {
+  filter: brightness(1.1);
+  outline: none;
+}
+
+/* Iteration v11 : garantit qu'un unlock masqué (attribut hidden) ne s'affiche
+   pas via `display: inline-flex` par défaut. Condition stricte respectée. */
+.cosmo-quest__unlock[hidden] {
+  display: none !important;
+}
+
+@keyframes unlockBounce {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-4px); }
+}
+
+/* Impulsion visuelle quand on trouve Cosmo */
+.cosmo-quest__counter.is-found-pulse {
+  animation: foundPulse 0.6s ease-out;
+}
+
+@keyframes foundPulse {
+  0%   { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 215, 132, 0.6); }
+  50%  { transform: scale(1.08); box-shadow: 0 0 25px 6px rgba(255, 215, 132, 0.45); }
+  100% { transform: scale(1); box-shadow: 0 4px 20px -8px rgba(0, 0, 0, 0.65); }
+}

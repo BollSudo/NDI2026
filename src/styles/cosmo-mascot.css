@@ -1,0 +1,412 @@
+/* Cosmo Pingu mascotte (iteration v13 → v14) — bulle, bouton réglages et panneau.
+   v14 : placement bas-gauche + bulle positionnée JUSTE AU-DESSUS de l'icône.
+         Fond de bulle semi-opaque, suppression du hint localStorage. */
+
+/* ------------- Conteneur image (fallback propre) ------------- */
+
+.cosmo-pingu-img {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.cosmo-pingu-img img,
+.cosmo-pingu-img svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.cosmo-pingu-img img { z-index: 2; }
+.cosmo-pingu-img .cosmo-pingu-fallback { z-index: 1; }
+.cosmo-pingu-img.is-fallback .cosmo-pingu-fallback { z-index: 2; }
+
+/* ------------- Bulle de parole (bas-gauche, au-dessus de l'icône) ------------- */
+
+.cosmo-mascot-bubble {
+  position: fixed;
+  left: 22px;
+  /* Iteration v15 : juste au-dessus de l'icône mascotte statique (bas-gauche
+     à 22px, hauteur 56px). 22 + 56 + 8 = 86. */
+  bottom: 86px;
+  z-index: 47;
+  display: flex;
+  gap: 12px;
+  width: min(380px, calc(100vw - 44px));
+  padding: 12px 14px;
+  /* Iteration v14 : fond semi-opaque plus léger (0.86 vs 0.95/0.96 avant). */
+  background: rgba(10, 14, 24, 0.86);
+  border: 1px solid rgba(255, 215, 132, 0.3);
+  border-radius: 14px;
+  color: #e6ebf3;
+  box-shadow: 0 20px 60px -20px rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(10px);
+  pointer-events: auto;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.cosmo-mascot-bubble[hidden] { display: none; }
+
+.cosmo-mascot-bubble.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Petite queue de bulle pointant vers le bas (vers l'icône). */
+.cosmo-mascot-bubble::after {
+  content: '';
+  position: absolute;
+  left: 32px;
+  bottom: -6px;
+  width: 12px;
+  height: 12px;
+  background: rgba(10, 14, 24, 0.86);
+  border-right: 1px solid rgba(255, 215, 132, 0.3);
+  border-bottom: 1px solid rgba(255, 215, 132, 0.3);
+  transform: rotate(45deg);
+}
+
+.cosmo-mascot-bubble__avatar {
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 215, 132, 0.4), transparent 60%),
+              rgba(5, 10, 20, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 0 0 1px rgba(255, 215, 132, 0.25);
+}
+
+.cosmo-mascot-bubble__avatar .cosmo-pingu-img {
+  width: 40px;
+  height: 40px;
+}
+
+.cosmo-mascot-bubble__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.cosmo-mascot-bubble__header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.cosmo-mascot-bubble__name {
+  color: #ffd784;
+  font-size: 0.88rem;
+  letter-spacing: 0.02em;
+}
+
+.cosmo-mascot-bubble__tag {
+  padding: 1px 8px;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: rgba(255, 215, 132, 0.14);
+  border: 1px solid rgba(255, 215, 132, 0.25);
+  color: #ffe6b3;
+  border-radius: 999px;
+}
+
+.cosmo-mascot-bubble__text {
+  margin: 0 0 8px;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: #e6ebf3;
+}
+
+.cosmo-mascot-bubble__actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cosmo-mascot-bubble__action,
+.cosmo-mascot-bubble__dismiss {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: #e6ebf3;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.cosmo-mascot-bubble__action.is-primary {
+  border-color: rgba(255, 215, 132, 0.5);
+  background: linear-gradient(135deg, #ffb84d 0%, #ff7a1a 100%);
+  color: #0a0f1a;
+  font-weight: 600;
+}
+
+.cosmo-mascot-bubble__dismiss:hover,
+.cosmo-mascot-bubble__action:hover {
+  filter: brightness(1.1);
+  border-color: rgba(255, 215, 132, 0.4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cosmo-mascot-bubble {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* ------------- Icône statique Cosmo Pingu (bas-gauche — iteration v15) ------------- */
+
+.cosmo-mascot-icon {
+  position: fixed;
+  bottom: 22px;
+  left: 22px;
+  z-index: 44;
+  width: 56px;
+  height: 56px;
+  pointer-events: none;                  /* purement visuel, non cliquable */
+  user-select: none;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.55))
+          drop-shadow(0 0 14px rgba(255, 215, 132, 0.25));
+  animation: cosmoIconBob 4.5s ease-in-out infinite;
+}
+
+.cosmo-mascot-icon .cosmo-pingu-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
+}
+
+@keyframes cosmoIconBob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cosmo-mascot-icon { animation: none; }
+}
+
+/* ------------- Bouton réglages (bas-droite, engrenage — iteration v15) ------------- */
+
+.cosmo-mascot-settings-btn {
+  position: fixed;
+  bottom: 22px;
+  /* À gauche du bouton Aide (bottom:22px right:22px, 44px large + 10 gap). */
+  right: 76px;
+  z-index: 46;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 215, 132, 0.4);
+  background: rgba(10, 15, 28, 0.82);
+  color: #ffd784;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow:
+    0 10px 25px -10px rgba(0, 0, 0, 0.8),
+    0 0 18px -4px rgba(255, 215, 132, 0.35);
+  backdrop-filter: blur(8px);
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.cosmo-mascot-cog {
+  width: 24px;
+  height: 24px;
+  transition: transform 0.3s ease;
+}
+
+.cosmo-mascot-settings-btn:hover .cosmo-mascot-cog,
+.cosmo-mascot-settings-btn:focus-visible .cosmo-mascot-cog {
+  transform: rotate(45deg);
+}
+
+.cosmo-mascot-settings-btn:hover,
+.cosmo-mascot-settings-btn:focus-visible {
+  background: rgba(255, 215, 132, 0.14);
+  border-color: #ffd784;
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.cosmo-mascot-settings-btn.is-active {
+  background: linear-gradient(135deg, #ffb84d 0%, #ff7a1a 100%);
+  border-color: rgba(255, 215, 132, 0.8);
+  color: #0a0f1a;
+}
+
+.cosmo-mascot-settings-btn.is-active .cosmo-mascot-cog {
+  transform: rotate(90deg);
+}
+
+@media (max-width: 720px) {
+  .cosmo-mascot-icon { bottom: 76px; left: 14px; width: 48px; height: 48px; }
+  .cosmo-mascot-settings-btn { bottom: 76px; right: 66px; width: 40px; height: 40px; }
+  .cosmo-mascot-bubble { left: 14px; bottom: 132px; width: calc(100vw - 28px); }
+}
+
+/* ------------- Panneau réglages (bas-gauche — au-dessus du bouton) ------------- */
+
+.cosmo-mascot-settings {
+  position: fixed;
+  /* Iteration v16 : aligné sous le bouton engrenage bas-droite.
+     Le bouton est à `bottom:22px right:76px`, hauteur 44 → `bottom:74px`.
+     Ancré à droite (right:22px) pour border l'écran côté droit. */
+  bottom: 74px;
+  right: 22px;
+  z-index: 46;
+  width: min(360px, calc(100vw - 44px));
+  background: rgba(10, 14, 24, 0.88);
+  border: 1px solid rgba(255, 215, 132, 0.28);
+  border-radius: 14px;
+  box-shadow: 0 25px 60px -20px rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(12px);
+  color: #e6ebf3;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.cosmo-mascot-settings[hidden] { display: none; }
+
+.cosmo-mascot-settings.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.cosmo-mascot-settings__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.cosmo-mascot-settings__header h2 {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #ffd784;
+  font-weight: 600;
+}
+
+.cosmo-mascot-settings__close {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: transparent;
+  color: #e6ebf3;
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.cosmo-mascot-settings__close:hover,
+.cosmo-mascot-settings__close:focus-visible {
+  background: rgba(255, 215, 132, 0.15);
+  border-color: rgba(255, 215, 132, 0.4);
+  outline: none;
+}
+
+.cosmo-mascot-settings__body {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cosmo-mascot-settings__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.88rem;
+}
+
+.cosmo-mascot-switch {
+  position: relative;
+  display: inline-block;
+  width: 40px;
+  height: 22px;
+}
+
+.cosmo-mascot-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.cosmo-mascot-switch__slot {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.cosmo-mascot-switch__slot::after {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #e6ebf3;
+  transition: left 0.2s ease, background 0.2s ease;
+}
+
+.cosmo-mascot-switch input:checked + .cosmo-mascot-switch__slot {
+  background: rgba(255, 184, 77, 0.45);
+  border-color: rgba(255, 215, 132, 0.6);
+}
+
+.cosmo-mascot-switch input:checked + .cosmo-mascot-switch__slot::after {
+  left: 20px;
+  background: #ffd784;
+}
+
+.cosmo-mascot-settings__intrusion {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 10px 12px 8px;
+  margin: 0;
+}
+
+.cosmo-mascot-settings__intrusion legend {
+  padding: 0 6px;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffd784;
+}
+
+.cosmo-mascot-settings__intrusion label {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  gap: 8px;
+  align-items: baseline;
+  padding: 4px 0;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.cosmo-mascot-settings__intrusion label strong { color: #ffe6b3; }
+.cosmo-mascot-settings__intrusion label span { color: #c6cbd4; font-size: 0.78rem; }

@@ -1,0 +1,40 @@
+.penguin-button {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px 8px 8px;
+  background: rgba(10, 15, 28, 0.55);
+  border: 1px solid rgba(255, 184, 77, 0.3);
+  border-radius: 999px;
+  color: var(--color-text, #f3f4f6);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
+}
+
+.penguin-button:hover,
+.penguin-button:focus-visible {
+  transform: translateY(-2px);
+  border-color: rgba(255, 184, 77, 0.8);
+  box-shadow: 0 15px 35px -8px rgba(255, 184, 77, 0.3);
+  outline: none;
+}
+
+.penguin-button svg {
+  width: 36px;
+  height: 42px;
+  filter: drop-shadow(0 0 6px rgba(255, 184, 77, 0.45));
+}
+
+.penguin-button__label {
+  color: var(--color-accent-warm, #ffd784);
+  letter-spacing: 0.04em;
+  font-weight: 600;
+}
